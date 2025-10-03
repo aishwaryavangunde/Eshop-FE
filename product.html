@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Product Details</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="logo">Electricals Shop</div>
+        <div class="search-bar">
+            <input type="text" placeholder="Search...">
+            <button onclick="window.location='index.html'">
+                <img src="https://cdn-icons-png.flaticon.com/512/622/622669.png" alt="search">
+            </button>
+        </div>
+        <nav>
+            <a href="index.html">
+                <img src="https://cdn-icons-png.flaticon.com/512/25/25694.png" alt="home" class="icon">
+            </a>
+            <a href="cart.html">
+                <img src="https://cdn-icons-png.flaticon.com/512/1170/1170678.png" alt="cart" class="icon">
+            </a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div id="productDetail"></div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>Electricals Shop © 2025</p>
+        <p>About | Contact | Privacy Policy</p>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get("id");
+
+        async function loadProduct() {
+            const p = await getProduct(id);
+            document.getElementById("productDetail").innerHTML = `
+        <div class="product-detail">
+          <img src="${p.imageUrl}" alt="${p.name}">
+          <div class="product-info">
+            <h2>${p.name}</h2>
+            <p>${p.description}</p>
+            <p class="price">₹${p.price}</p>
+            <p class="stock">In Stock: ${p.stock}</p>
+            <button class="btn" onclick='addToCart(${JSON.stringify(p)})'>Add to Cart</button>
+          </div>
+        </div>
+      `;
+        }
+        loadProduct();
+    </script>
+</body>
+
+</html>
